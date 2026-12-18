@@ -57,7 +57,8 @@
 * [X] Dia 52 concluído
 * [X] Dia 53 concluído
 * [X] Dia 54 concluído
-* só falta mais 146 dias de estudo... pouco né?
+* [X] Dia 55 concluído
+* só falta mais 145 dias de estudo... pouco né?
 
 * [X] Isso acima não é a quantidade real de dias de estudo em java, já que já estudo esta linguagem a mais de 5 meses. Essa contagem serve para demonstrar a contagem de dias que venho nesse arquivo markdown documentar os estudos.]
 
@@ -2449,6 +2450,91 @@ A classe `Instant` é utilizada para representar um ponto específico na linha d
 Ela é especialmente útil para logs, registros de eventos, armazenamento de datas e horários e comparação de acontecimentos em sistemas distribuídos.
 
 Enquanto `LocalDateTime` representa uma data e horário sem fuso, `Instant` representa um momento global baseado no UTC.
+
+
+
+## 📅 Dia 55
+
+## 📅 Period no Java
+
+A classe `Period`, pertencente ao pacote `java.time`, é utilizada para representar um período de tempo entre duas datas, trabalhando com **anos, meses e dias**.
+
+Ela é especialmente útil quando precisamos calcular intervalos entre datas, como idade, tempo de experiência, duração de contratos ou quantidade de dias entre dois eventos.
+
+### 🔹 Importação
+
+Para utilizar a classe `Period`, é necessário importar:
+
+```java
+import java.time.Period;
+import java.time.LocalDate;
+```
+
+### 🔹 Criando um Period
+
+Podemos criar um período utilizando o método `of()`, informando a quantidade de anos, meses e dias:
+
+```java
+Period periodo = Period.of(2, 5, 10);
+```
+
+Nesse exemplo, temos:
+- `2`: anos.
+- `5`: meses.
+- `10`: dias.
+
+Ou seja, o período representa 2 anos, 5 meses e 10 dias.
+
+### 🔹 Calculando a diferença entre duas datas
+
+Um dos principais usos do `Period` é calcular a diferença entre duas datas utilizando o método `between()`:
+
+```java
+LocalDate dataInicial = LocalDate.of(2020, 5, 10);
+LocalDate dataFinal = LocalDate.of(2025, 8, 20);
+
+Period diferenca = Period.between(dataInicial, dataFinal);
+
+System.out.println(diferenca.getYears() + " anos");
+System.out.println(diferenca.getMonths() + " meses");
+System.out.println(diferenca.getDays() + " dias");
+```
+
+**Resultado:**
+
+```text
+5 anos
+3 meses
+10 dias
+```
+
+Nesse caso, o Java calcula automaticamente a diferença entre as duas datas e retorna o intervalo em anos, meses e dias.
+
+### 🔹 Métodos importantes
+
+| Método | Descrição |
+|---|---|
+| `Period.of(anos, meses, dias)` | Cria um período manualmente. |
+| `Period.between(data1, data2)` | Calcula a diferença entre duas datas. |
+| `getYears()` | Retorna a quantidade de anos. |
+| `getMonths()` | Retorna a quantidade de meses. |
+| `getDays()` | Retorna a quantidade de dias. |
+| `isZero()` | Verifica se o período é zero. |
+| `isNegative()` | Verifica se o período é negativo. |
+| `plusDays()` | Adiciona dias ao período. |
+| `minusDays()` | Subtrai dias do período. |
+| `getDays()` | Retorna o componente de dias do período. |
+
+### 🔹 Diferença entre Period e Duration
+
+Embora as duas classes trabalhem com intervalos de tempo, existe uma diferença importante:
+
+- **Period:** trabalha com anos, meses e dias, sendo utilizado principalmente com datas (`LocalDate`).
+- **Duration:** trabalha com horas, minutos, segundos e nanossegundos, sendo utilizado principalmente com horários e instantes (`LocalTime`, `LocalDateTime` e `Instant`).
+
+### 💡 Resumindo
+
+A classe `Period` facilita os cálculos entre datas no Java, permitindo descobrir quanto tempo existe entre dois dias em termos de anos, meses e dias, sem precisar realizar esses cálculos manualmente.
 
 
 
